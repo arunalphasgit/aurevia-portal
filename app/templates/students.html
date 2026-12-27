@@ -1,0 +1,26 @@
+{% extends 'app_layout.html' %}{% block title %}Students{% endblock %}
+{% block app %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4"><div><h2 class="mb-0">Students</h2><span class="text-muted">{{ pg.total }} record{{ 's' if pg.total != 1 }}</span></div>
+  <div class="d-flex flex-wrap gap-2"><a class="btn btn-soft" data-nt href="{{ url_for('admin.template') }}"><i class="bi bi-file-earmark-arrow-down me-1"></i>Template</a>
+  <button class="btn btn-soft" data-bs-toggle="modal" data-bs-target="#importModal"><i class="bi bi-upload me-1"></i>Import</button>
+  <a class="btn btn-grad" data-nt href="{{ url_for('admin.export', **args) }}"><i class="bi bi-file-earmark-excel me-1"></i>Export Excel</a></div></div>
+<form class="av-card p-3 mb-4" method="get"><div class="row g-2">
+  <div class="col-lg-3"><input class="form-control" name="q" value="{{ args.get('q','') }}" placeholder="Search name or register no."></div>
+  <div class="col-6 col-lg-2"><select class="form-select" name="department"><option value="">All departments</option>{% for d in departments %}<option {{ 'selected' if args.get('department') == d }}>{{ d }}</option>{% endfor %}</select></div>
+  <div class="col-6 col-lg-2"><select class="form-select" name="course"><option value="">All courses</option>{% for d in courses %}<option {{ 'selected' if args.get('course') == d }}>{{ d }}</option>{% endfor %}</select></div>
+  <div class="col-6 col-lg-2"><select class="form-select" name="status"><option value="">All statuses</option>{% for d in statuses %}<option {{ 'selected' if args.get('status') == d }}>{{ d }}</option>{% endfor %}</select></div>
+  <div class="col-6 col-lg-3 d-flex gap-2"><button class="btn btn-grad flex-fill"><i class="bi bi-funnel me-1"></i>Filter</button><a class="btn btn-soft" href="{{ url_for('admin.students') }}">Reset</a></div></div></form>
+<div class="av-card"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+  <thead><tr><th>Student</th><th>Reg. no.</th><th>Department</th><th>Course</th><th>Status</th><th class="text-end">Actions</th></tr></thead><tbody>
+  {% for s in pg.items %}<tr><td><div class="d-flex align-items-center gap-2">{{ m.avatar(s,'sm') }}<div><b>{{ s.full_name }}</b><div class="small text-muted">{{ s.email }}</div></div></div></td><td>{{ s.register_number }}</td><td>{{ s.department }}</td><td>{{ s.course }} &middot; Y{{ s.year_of_study }}</td><td>{{ m.badge(s.application.status) }}</td>
+    <td class="text-end text-nowrap"><a class="btn btn-sm btn-soft" href="{{ url_for('admin.student', sid=s.id) }}"><i class="bi bi-eye"></i> View</a>
+      <form method="post" action="{{ url_for('admin.delete', sid=s.id) }}" class="d-inline" data-confirm="Delete {{ s.full_name }} and their account? This can't be undone."><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash3"></i></button></form></td></tr>
+  {% else %}<tr><td colspan="6" class="text-center text-muted py-5">No students match these filters. Try resetting them.</td></tr>{% endfor %}</tbody></table></div></div>
+{% if pg.pages > 1 %}<nav class="mt-4"><ul class="pagination justify-content-center flex-wrap">
+  <li class="page-item {{ 'disabled' if not pg.has_prev }}"><a class="page-link" href="{{ url_for('admin.students', page=pg.prev_num, **args) }}">&laquo;</a></li>
+  {% for p in range(1, pg.pages + 1) %}<li class="page-item {{ 'active' if p == pg.page }}"><a class="page-link" href="{{ url_for('admin.students', page=p, **args) }}">{{ p }}</a></li>{% endfor %}
+  <li class="page-item {{ 'disabled' if not pg.has_next }}"><a class="page-link" href="{{ url_for('admin.students', page=pg.next_num, **args) }}">&raquo;</a></li></ul></nav>{% endif %}
+<div class="modal fade" id="importModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><form class="modal-content border-0 rounded-4" method="post" action="{{ url_for('admin.import_students') }}" enctype="multipart/form-data"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="modal-body p-4"><h5>Import students from Excel</h5><p class="text-muted small">Use the template columns. New students get the password <b>Student@123</b> and start as Pending.</p><input type="file" name="file" class="form-control" accept=".xlsx" required>
+  <div class="d-flex justify-content-end gap-2 mt-4"><button type="button" class="btn btn-soft" data-bs-dismiss="modal">Cancel</button><button class="btn btn-grad">Import</button></div></div></form></div></div>
+{% endblock %}

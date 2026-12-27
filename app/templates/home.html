@@ -1,0 +1,231 @@
+{% extends 'base.html' %}
+{% block title %}AUREVIA | Your campus journey, clearly managed{% endblock %}
+{% block content %}
+<section class="av-home-hero">
+  <div class="av-hero-orb av-orb-one"></div>
+  <div class="av-hero-orb av-orb-two"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center g-5 py-5 py-lg-6">
+      <div class="col-lg-6 av-hero-copy" data-aos="fade-up">
+        <div class="av-eyebrow"><span class="av-live-dot"></span> A smarter campus experience</div>
+        <h1 class="av-display">Your next chapter starts <span>right here.</span></h1>
+        <p class="av-hero-lead">One welcoming place to apply, follow your progress and stay connected with your campus. Less paperwork. More possibility.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="{{ url_for('auth.register') }}" class="btn av-btn-primary btn-lg">Start your application <i class="bi bi-arrow-up-right ms-2"></i></a>
+          <a href="{{ url_for('students.status') }}" class="btn av-btn-glass btn-lg"><i class="bi bi-search me-2"></i>Track application</a>
+        </div>
+        <div class="av-trust-row mt-4">
+          <div class="av-avatar-stack"><span> S </span><span> A </span><span> M </span><span><i class="bi bi-plus"></i></span></div>
+          <div><strong>A campus journey made simpler</strong><small>For students, faculty and administrators</small></div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left" data-aos-delay="120">
+        <div class="av-hero-visual">
+          {{ m.img('1523050854058-8df90110c9f1', 1100, 'av-hero-photo', 'University students walking together on campus') }}
+          <div class="av-floating-card av-float-top">
+            <span class="av-float-icon"><i class="bi bi-check2-circle"></i></span>
+            <div><strong>Stay in the loop</strong><small>Track every application update</small></div>
+          </div>
+          <div class="av-floating-card av-float-bottom">
+            <div class="av-mini-label">Your campus at a glance</div>
+            <div class="av-mini-stats">
+              <div><strong class="counter" data-target="{{ s.total }}">0</strong><small>Students</small></div>
+              <div><strong class="counter" data-target="{{ dept_count }}">0</strong><small>Departments</small></div>
+              <div><strong class="counter" data-target="{{ s.approved }}">0</strong><small>Approved</small></div>
+            </div>
+            <div class="av-mini-progress"><span></span></div>
+          </div>
+          <div class="av-visual-stamp"><i class="bi bi-stars"></i><span>Learn. Grow.<br>Belong.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="av-hero-bottom">
+    <span>BUILT FOR A BETTER CAMPUS EXPERIENCE</span>
+    <span><i class="bi bi-arrow-down-right"></i> EXPLORE AUREVIA</span>
+  </div>
+</section>
+
+<section class="constellation section">
+  <div class="container text-center">
+    <h2>Campus constellation</h2>
+    <p>Every planet is a department. The bigger it is, the more students it has.</p>
+    <div class="sky">
+      {% for name, n in planets %}
+      <div class="planet" style="--size:{{ 64 + [n * 9, 90]|min }}px;--d:{{ loop.index0 }}">
+        <i>{{ n }}</i>
+        <span>{{ name }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="av-home-intro section">
+  <div class="container">
+    <div class="row align-items-end g-4 mb-5">
+      <div class="col-lg-7" data-aos="fade-up">
+        <span class="av-kicker">A CLEARER WAY FORWARD</span>
+        <h2 class="av-section-heading">Everything important.<br><em>All in one place.</em></h2>
+      </div>
+      <div class="col-lg-5" data-aos="fade-up" data-aos-delay="100">
+        <p class="av-section-copy mb-0">From your first application to everyday campus updates, AUREVIA keeps the essentials organised and easy to find.</p>
+      </div>
+    </div>
+    <div class="row g-3 av-feature-grid">
+      <div class="col-md-6 col-lg-4" data-aos="fade-up">
+        <article class="av-feature-card">
+          <div class="av-feature-icon icon-lilac"><i class="bi bi-shield-lock"></i></div>
+          <span class="av-feature-no">01 / ACCESS</span>
+          <h3>One secure doorway</h3>
+          <p>Dedicated student and administrator access keeps each workspace relevant and protected.</p>
+          <a href="{{ url_for('auth.login') }}">Sign in <i class="bi bi-arrow-up-right"></i></a>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="60">
+        <article class="av-feature-card">
+          <div class="av-feature-icon icon-peach"><i class="bi bi-file-earmark-person"></i></div>
+          <span class="av-feature-no">02 / APPLY</span>
+          <h3>Apply with confidence</h3>
+          <p>Submit your details through a guided registration experience and keep your information together.</p>
+          <a href="{{ url_for('auth.register') }}">Create an account <i class="bi bi-arrow-up-right"></i></a>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="120">
+        <article class="av-feature-card">
+          <div class="av-feature-icon icon-mint"><i class="bi bi-activity"></i></div>
+          <span class="av-feature-no">03 / TRACK</span>
+          <h3>Know where you stand</h3>
+          <p>Check application progress and view the latest status updates without the guesswork.</p>
+          <a href="{{ url_for('students.status') }}">Check status <i class="bi bi-arrow-up-right"></i></a>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up">
+        <article class="av-feature-card">
+          <div class="av-feature-icon icon-blue"><i class="bi bi-speedometer2"></i></div>
+          <span class="av-feature-no">04 / OVERVIEW</span>
+          <h3>A helpful dashboard</h3>
+          <p>See key information, recent activity and useful shortcuts from one focused view.</p>
+          <a href="{{ url_for('auth.login') }}">Explore your workspace <i class="bi bi-arrow-up-right"></i></a>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="60">
+        <article class="av-feature-card">
+          <div class="av-feature-icon icon-yellow"><i class="bi bi-people"></i></div>
+          <span class="av-feature-no">05 / CONNECT</span>
+          <h3>Campus, connected</h3>
+          <p>Find department information and stay connected with the people and services around you.</p>
+          <a href="{{ url_for('main.about') }}">Discover AUREVIA <i class="bi bi-arrow-up-right"></i></a>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="120">
+        <article class="av-feature-card av-feature-dark">
+          <div class="av-feature-icon"><i class="bi bi-compass"></i></div>
+          <span class="av-feature-no">06 / BEGIN</span>
+          <h3>Your journey, your pace</h3>
+          <p>Start with the next step that matters to you. We’ll keep the experience clear.</p>
+          <a href="{{ url_for('auth.register') }}">Get started <i class="bi bi-arrow-up-right"></i></a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="av-home-story">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="av-story-image-wrap">
+          {{ m.img('1523580494863-6f3031224c94', 1000, 'av-story-image', 'Students collaborating in a university library') }}
+          <div class="av-image-caption"><i class="bi bi-book-half"></i><span>Make room for what matters.</span></div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <span class="av-kicker">DESIGNED AROUND PEOPLE</span>
+        <h2 class="av-section-heading">A little more clarity.<br><em>A lot more confidence.</em></h2>
+        <p class="av-section-copy">AUREVIA brings common campus tasks into a single, approachable experience. Students can focus on their next step while administrators get a more organised way to manage records.</p>
+        <div class="av-check-list">
+          <div><i class="bi bi-check-circle-fill"></i><span>Simple, guided student registration</span></div>
+          <div><i class="bi bi-check-circle-fill"></i><span>Application status at a glance</span></div>
+          <div><i class="bi bi-check-circle-fill"></i><span>Dedicated tools for campus administrators</span></div>
+        </div>
+        <a href="{{ url_for('main.about') }}" class="btn av-btn-dark mt-4">Get to know us <i class="bi bi-arrow-up-right ms-2"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Added Our Campus Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-4" data-aos="fade-up">
+      <span class="av-kicker">EXPLORE OUR SPACES</span>
+      <h2 class="av-section-heading">Our Campus</h2>
+    </div>
+    <div class="row g-4">
+      {% for file, name in [('campus','College Campus'), ('computer_lab','Computer Lab'), ('auditorium','Auditorium')] %}
+      <figure class="col-md-4 text-center mb-0" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 80 }}">
+        <img src="{{ url_for('static', filename='images/campus/' ~ file ~ '.png') }}"
+             class="w-100 rounded-4 shadow-sm" style="height:240px; object-fit:cover" alt="{{ name }}">
+        <figcaption class="mt-2 fw-bold">{{ name }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="av-home-steps section">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="av-kicker">GETTING STARTED</span>
+      <h2 class="av-section-heading">Three steps. <em>One clear path.</em></h2>
+      <p class="av-section-copy mx-auto">A straightforward way to begin your campus journey.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up">
+        <div class="av-step">
+          <span>01</span>
+          <i class="bi bi-person-plus"></i>
+          <h3>Create your account</h3>
+          <p>Register with your details and complete the application form.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="80">
+        <div class="av-step">
+          <span>02</span>
+          <i class="bi bi-clipboard2-check"></i>
+          <h3>Follow the progress</h3>
+          <p>Use your registration details to check the latest application status.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="160">
+        <div class="av-step">
+          <span>03</span>
+          <i class="bi bi-mortarboard"></i>
+          <h3>Move forward</h3>
+          <p>Stay informed and take the next step with more confidence.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="av-home-cta">
+  <div class="container">
+    <div class="av-cta-panel" data-aos="zoom-in">
+      <div class="av-cta-glow"></div>
+      <div class="position-relative">
+        <span class="av-kicker">YOUR NEXT CHAPTER AWAITS</span>
+        <h2>Ready to make your<br>first move?</h2>
+        <p>Start your application or check in on the progress you’ve already made.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="{{ url_for('auth.register') }}" class="btn av-btn-white btn-lg">Apply now <i class="bi bi-arrow-up-right ms-2"></i></a>
+          <a href="{{ url_for('students.status') }}" class="btn av-btn-cta-outline btn-lg">Track application</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include '_footer.html' %}
+{% endblock %}

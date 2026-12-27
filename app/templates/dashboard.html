@@ -1,0 +1,27 @@
+{% extends 'app_layout.html' %}{% block title %}Dashboard{% endblock %}
+{% block app %}
+<div class="banner mb-4" style="--img:url('{{ m.url('1519452635265-7b1fbfd1e4e0', 1400) }}')" data-aos="fade-down">
+  <div class="d-flex flex-wrap align-items-center gap-3 justify-content-between"><div><h2>Hello, {{ me.full_name.split()[0] }}</h2><p class="mb-0 opacity-75">{{ me.course }} &middot; {{ me.department }} &middot; Year {{ me.year_of_study }}</p></div>
+  <div class="text-end">{{ m.badge(me.application.status) }}<div class="small mt-1 opacity-75">Updated {{ me.application.updated_at.strftime('%d %b %Y') }}</div></div></div>
+</div>
+<div class="row g-3 mb-4">
+  {% for t,val,ic,g in [('Registered students',s.total,'people','g1'),('Active students',s.active,'person-check','g2'),('Pending applications',s.pending,'hourglass-split','g4'),('Approved registrations',s.approved,'patch-check','g3')] %}
+  <div class="col-sm-6 col-xl-3" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 80 }}"><div class="av-card stat hover-lift"><div class="ico bg-{{ g }}"><i class="bi bi-{{ ic }}"></i></div><div><h3 class="counter" data-target="{{ val }}">0</h3><small class="text-muted">{{ t }}</small></div></div></div>{% endfor %}
+</div>
+<div class="row g-4">
+  <div class="col-lg-8" data-aos="fade-up"><div class="av-card p-4 h-100"><h5>Students by department</h5><div class="chart-box"><canvas id="dept"></canvas></div></div></div>
+  <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100"><div class="av-card p-4 h-100"><h5>Application status</h5><div class="chart-box"><canvas id="status"></canvas></div></div></div>
+  <div class="col-lg-5" data-aos="fade-up"><div class="av-card p-4 h-100"><h5>Quick actions</h5><div class="d-grid gap-2 mt-3">
+    <a class="btn btn-grad" href="{{ url_for('students.profile') }}"><i class="bi bi-pencil-square me-2"></i>Update my profile</a>
+    <a class="btn btn-soft" href="{{ url_for('students.status') }}"><i class="bi bi-search me-2"></i>Check application status</a>
+    </div>
+    <hr><div class="small text-muted">Registration no.</div><b>{{ me.register_number }}</b><div class="small text-muted mt-2">Email</div><b>{{ me.email }}</b></div></div>
+  <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100"><div class="av-card p-4 h-100"><h5>Recent registrations</h5>
+    {% for r in recent %}<div class="d-flex align-items-center gap-3 py-2 border-bottom" style="border-color:var(--border)!important">{{ m.avatar(r,'sm') }}<div class="flex-grow-1"><b>{{ r.full_name }}</b><div class="small text-muted">{{ r.department }}</div></div><small class="text-muted">{{ r.created_at.strftime('%d %b') }}</small></div>{% endfor %}</div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+const C={{ charts|tojson }};
+avChart('dept',{type:'bar',data:{labels:C.dept_labels,datasets:[{data:C.dept_values,backgroundColor:AV_COLORS,borderRadius:10}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+avChart('status',{type:'doughnut',data:{labels:Object.keys(C.status),datasets:[{data:Object.values(C.status),backgroundColor:['#F59E0B','#7C3AED','#16A34A','#DC2626'],borderWidth:0}]},options:{cutout:'68%',plugins:{legend:{position:'bottom'}}}});
+</script>{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% from '_macros.html' import field %}{% block title %}Contact{% endblock %}
+{% block content %}
+<section class="section"><div class="container"><div class="row g-5">
+  <div class="col-lg-5" data-aos="fade-right"><h1 class="section-title">Let's talk</h1><p class="text-muted">Questions about admissions or your account? Send a message and we'll answer.</p>
+    {% for ic,t,d in [('geo-alt','Visit us','AUREVIA Campus, Avinashi Road, Coimbatore, Tamil Nadu 641014'),('envelope','Email','support@aurevia.edu'),('telephone','Phone','+91 422 400 1234')] %}
+    <div class="d-flex gap-3 mb-3"><span class="icon-btn flex-none text-primary"><i class="bi bi-{{ ic }}"></i></span><div><b>{{ t }}</b><div class="text-muted">{{ d }}</div></div></div>{% endfor %}
+    <div style="height:210px" class="mt-4">{{ m.img('1571260899304-425eee4c7efc', 800, 'photo', 'Campus') }}</div></div>
+  <div class="col-lg-7" data-aos="fade-left"><form method="post" class="av-card p-4 p-md-5 needs-validation" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="row g-3">{{ field('name','Your name',v,e) }}{{ field('email','Email',v,e,'email') }}{{ field('subject','Subject',v,e,col='col-12') }}
+      <div class="col-12"><label class="form-label">Message</label><textarea name="message" rows="5" class="form-control {{ 'is-invalid' if e.get('message') }}" required minlength="10">{{ v.get('message','') }}</textarea><div class="invalid-feedback">{{ e.get('message','Write at least 10 characters.') }}</div></div>
+      <div class="col-12"><button class="btn btn-grad btn-lg" type="submit"><i class="bi bi-send me-2"></i>Send message</button></div></div></form></div>
+</div></div></section>
+{% include '_footer.html' %}
+{% endblock %}

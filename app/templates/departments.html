@@ -1,0 +1,8 @@
+{% extends 'app_layout.html' %}{% block title %}Departments{% endblock %}
+{% block app %}
+<h2>Departments</h2>
+<div class="row g-4 mt-1"><div class="col-lg-4"><form method="post" class="av-card p-4 needs-validation" novalidate data-aos="fade-up"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><h5>Add department</h5>
+  <input class="form-control my-3" name="department_name" placeholder="Department name" required minlength="3"><textarea class="form-control mb-3" name="description" rows="3" placeholder="Short description" maxlength="255"></textarea><button class="btn btn-grad w-100">Add department</button></form></div>
+  <div class="col-lg-8"><div class="row g-3">{% for d, n in rows %}<div class="col-md-6" data-aos="fade-up"><div class="av-card p-4 hover-lift h-100"><div class="d-flex justify-content-between"><h5>{{ d.department_name }}</h5><span class="badge-s s-Under">{{ n }} student{{ 's' if n != 1 }}</span></div><p class="text-muted small">{{ d.description or 'No description.' }}</p>
+    <form method="post" action="{{ url_for('admin.delete_department', did=d.id) }}" data-confirm="Delete the {{ d.department_name }} department?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash3 me-1"></i>Delete</button></form></div></div>{% endfor %}</div></div></div>
+{% endblock %}

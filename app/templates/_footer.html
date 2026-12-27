@@ -1,0 +1,8 @@
+<footer class="av-footer"><div class="container"><div class="row g-4">
+  <div class="col-md-5"><div class="d-flex align-items-center gap-2 mb-2"><img src="{{ url_for('static', filename='images/logo.svg') }}" width="34" alt=""><b class="text-white fs-5">AUREVIA</b></div><p class="small">A modern student management platform for admissions, records and reporting.</p></div>
+  <div class="col-6 col-md-3"><h6>Explore</h6><ul class="list-unstyled small"><li><a href="{{ url_for('main.about') }}">About us</a></li><li><a href="{{ url_for('students.status') }}">Check status</a></li><li><a href="{{ url_for('main.contact') }}">Contact</a></li></ul></div>
+  <div class="col-6 col-md-4"><h6>Account</h6><ul class="list-unstyled small"><li><a href="{{ url_for('auth.login') }}">Sign in</a></li><li><a href="{{ url_for('auth.register') }}">Register</a></li><li><a href="{{ url_for('auth.login', role='admin') }}">Admin sign in</a></li></ul></div>
+</div><div class="text-center mt-4"><h6>Connect with us</h6>
+  <a class="btn btn-light rounded-circle mx-1" href="mailto:arunalpha0802@gmail.com" title="Email us" aria-label="Email us"><i class="bi bi-envelope"></i></a>
+  <a class="btn btn-light rounded-circle mx-1 text-success" href="https://wa.me/917845310208" target="_blank" rel="noopener" title="WhatsApp us" aria-label="WhatsApp us"><i class="bi bi-whatsapp"></i></a>
+</div><hr class="border-secondary mt-4"><div class="small text-center">&copy; {{ now.year }} AUREVIA. All rights reserved.</div></div></footer>

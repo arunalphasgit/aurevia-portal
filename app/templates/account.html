@@ -1,0 +1,7 @@
+{% extends 'app_layout.html' %}{% block title %}Profile picture{% endblock %}
+{% block app %}<h2 class="mb-4">Profile picture</h2>
+<form method="post" enctype="multipart/form-data" class="glass-card text-center" style="max-width:420px">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<img id="preview" class="pfp mb-3" src="{{ url_for('static', filename='uploads/' ~ photo if photo else 'images/logo.svg') }}" alt="Profile picture">
+<input type="file" name="photo" accept="image/png,image/jpeg,image/webp" class="form-control mb-3" required data-preview>
+<button class="btn btn-grad w-100">Save picture</button></form>{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'app_layout.html' %}{% block title %}{{ name }}{% endblock %}
+{% block app %}<h2 class="mb-4">{{ name }}</h2>
+{% if admin and kind != 'inbox' %}<form method="post" class="glass-card row g-2 mb-4"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="col-md-4"><input name="title" class="form-control" placeholder="Title" maxlength="150" required></div>
+<div class="col-md-6"><input name="body" class="form-control" placeholder="Details" required></div>
+<div class="col-md-2"><button class="btn btn-grad w-100">Add</button></div></form>{% endif %}
+<input class="form-control mb-3" placeholder="Search..." data-search>
+<div class="row g-3">{% for i in items %}<div class="col-md-6 col-xl-4 item-col"><div class="glass-card h-100 rise" style="--d:{{ loop.index0 }}">
+<h5>{{ i.title }}</h5><p style="white-space:pre-line">{{ i.body }}</p><small class="text-muted">{{ i.created_at.strftime('%d %b %Y') }}</small>
+{% if admin %}<form method="post" class="mt-2" data-confirm><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button name="delete" value="{{ i.id }}" class="btn btn-sm btn-outline-danger">Delete</button></form>{% endif %}
+</div></div>{% else %}<p class="text-muted">Nothing here yet.</p>{% endfor %}</div>{% endblock %}

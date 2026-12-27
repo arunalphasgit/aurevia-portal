@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block title %}About us{% endblock %}
+{% block content %}
+<section class="hero py-5" style="--img:url('{{ m.url('1571260899304-425eee4c7efc') }}')"><div class="container py-5 text-center" data-aos="fade-up"><h1>About AUREVIA</h1><p class="lead opacity-75 mx-auto" style="max-width:640px">We replace paper forms and scattered spreadsheets with one clear system for students and administrators.</p></div></section>
+<section class="section"><div class="container"><div class="row g-5 align-items-center">
+  <div class="col-lg-6" data-aos="fade-right">{{ m.img('1531482615713-2afd69097998', 1000, 'photo', 'Students') }}</div>
+  <div class="col-lg-6" data-aos="fade-left"><h2 class="section-title">Why we built it</h2>
+    <p class="text-muted">Admissions offices spend hours chasing documents and answering "what is my status?" AUREVIA lets students apply and check progress themselves, while staff approve, review and report from a single dashboard.</p>
+    <div class="row g-3 mt-2">{% for ic,t in [('bullseye','Our mission: make campus administration effortless'),('lock','Privacy first: hashed passwords, validated uploads'),('phone','Works on every device, from phone to desktop')] %}
+      <div class="col-12"><div class="av-card p-3 d-flex gap-3 align-items-center hover-lift"><span class="stat ico bg-g1 p-0" style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff"><i class="bi bi-{{ ic }}"></i></span><span>{{ t }}</span></div></div>{% endfor %}</div>
+  </div></div></div></section>
+{% include '_footer.html' %}
+{% endblock %}

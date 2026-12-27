@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block title %}Check status{% endblock %}
+{% block content %}
+<section class="hero py-5" style="--img:url('{{ m.url('1531482615713-2afd69097998') }}')"><div class="container py-4 text-center"><h1 style="font-size:2.6rem">Check your application status</h1><p class="opacity-75">Enter your registration number.</p>
+  <form method="get" class="mx-auto d-flex gap-2 glass p-2" style="max-width:520px"><input name="reg" value="{{ reg }}" class="form-control border-0" placeholder="e.g. AUR2026001" required style="text-transform:uppercase"><button class="btn btn-light text-primary"><i class="bi bi-search"></i> Check</button></form></div></section>
+<div class="container py-5"><div class="row justify-content-center"><div class="col-lg-7">
+{% if st %}
+  {% set a = st.application %}{% set ico = {'Pending':'hourglass-split','Approved':'check-lg','Rejected':'x-lg','Under Review':'search'}[a.status] %}
+  <div class="av-card p-4 p-md-5 text-center" data-aos="zoom-in"><div class="status-big s-{{ a.status.split()[0] }}"><i class="bi bi-{{ ico }}"></i></div>
+    <h2>{{ a.status }}</h2><p class="text-muted">{{ st.full_name }} &middot; {{ st.register_number }}<br>{{ st.course }}, {{ st.department }}</p>
+    <div class="timeline text-start mt-4"><div class="position-relative mb-4"><span class="dot"></span><b>Application submitted</b><div class="text-muted small">{{ a.submitted_at.strftime('%d %B %Y, %I:%M %p') }}</div></div>
+      <div class="position-relative mb-4"><span class="dot" style="background:var(--violet);box-shadow:0 0 0 2px var(--violet)"></span><b>Last status update</b><div class="text-muted small">{{ a.updated_at.strftime('%d %B %Y, %I:%M %p') }}</div></div>
+      <div class="position-relative"><span class="dot" style="background:#F59E0B;box-shadow:0 0 0 2px #F59E0B"></span><b>Admin remarks</b><div class="text-muted">{{ a.admin_remarks or 'No remarks yet.' }}</div></div></div></div>
+{% elif searched %}<div class="av-card p-5 text-center" data-aos="fade-up"><div class="status-big s-Rejected"><i class="bi bi-question-lg"></i></div><h4>No application found</h4><p class="text-muted mb-3">We couldn't find "{{ reg }}". Check the number and try again, or register first.</p><a href="{{ url_for('auth.register') }}" class="btn btn-grad">Register now</a></div>
+{% else %}<div class="av-card p-5 text-center text-muted"><i class="bi bi-clipboard-check fs-1 text-primary"></i><p class="mt-2 mb-0">Your result will appear here.</p></div>{% endif %}
+</div></div></div>
+{% include '_footer.html' %}
+{% endblock %}

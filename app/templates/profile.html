@@ -1,0 +1,30 @@
+{% extends 'app_layout.html' %}{% from '_macros.html' import field, select %}{% block title %}{{ 'Student details' if admin else 'My profile' }}{% endblock %}
+{% block app %}
+{% set vals = v if v else {'full_name':st.full_name,'register_number':st.register_number,'email':st.email,'phone':st.phone,'date_of_birth':st.date_of_birth.strftime('%Y-%m-%d'),'gender':st.gender,'department':st.department,'course':st.course,'year_of_study':st.year_of_study,'address':st.address} %}
+{% if admin %}<a href="{{ url_for('admin.students') }}" class="small"><i class="bi bi-arrow-left"></i> Back to students</a>{% endif %}
+<div class="row g-4 mt-1">
+  <div class="col-lg-4"><div class="av-card p-4 text-center" data-aos="fade-up">
+    {{ m.avatar(st,'lg') }}<h4 class="mt-3 mb-0">{{ st.full_name }}</h4><div class="text-muted">{{ st.register_number }}</div><div class="mt-2">{{ m.badge(st.application.status) }}</div>
+    <hr><div class="text-start small"><div class="mb-2"><i class="bi bi-envelope me-2 text-primary"></i>{{ st.email }}</div><div class="mb-2"><i class="bi bi-telephone me-2 text-primary"></i>{{ st.phone }}</div><div class="mb-2"><i class="bi bi-mortarboard me-2 text-primary"></i>{{ st.course }}, {{ st.department }}</div><div><i class="bi bi-calendar-event me-2 text-primary"></i>Registered {{ st.created_at.strftime('%d %b %Y') }}</div></div></div>
+    {% if admin %}
+    <div class="av-card p-4 mt-4" data-aos="fade-up"><h5>Application status</h5>
+      <form method="post" action="{{ url_for('admin.set_status', sid=st.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <select name="status" class="form-select mb-2">{% for s in statuses %}<option {{ 'selected' if s == st.application.status }}>{{ s }}</option>{% endfor %}</select>
+        <textarea name="remarks" rows="3" class="form-control mb-3" placeholder="Remarks for the student">{{ st.application.admin_remarks or '' }}</textarea><button class="btn btn-grad w-100">Update status</button></form>
+      <form method="post" action="{{ url_for('admin.delete', sid=st.id) }}" class="mt-2" data-confirm="Delete {{ st.full_name }} and their account? This can't be undone."><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline-danger w-100"><i class="bi bi-trash3 me-1"></i>Delete student</button></form></div>
+    {% endif %}
+  </div>
+  <div class="col-lg-8"><form method="post" action="{{ action }}" enctype="multipart/form-data" class="av-card p-4 needs-validation" novalidate data-aos="fade-up" data-aos-delay="100">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><h5 class="mb-3">{{ 'Edit student information' if admin else 'Update my profile' }}</h5>
+    <div class="row g-3">
+      <div class="col-12"><label class="form-label">Profile photo</label><input type="file" class="form-control {{ 'is-invalid' if e.get('profile_photo') }}" name="profile_photo" accept="image/png,image/jpeg,image/webp"><div class="invalid-feedback">{{ e.get('profile_photo') }}</div></div>
+      {{ field('full_name','Full name',vals,e) }}{{ field('register_number','Registration number',vals,e,attrs='pattern="[A-Za-z0-9]{4,20}"') }}
+      {{ field('email','Email',vals,e,'email') }}{{ field('phone','Phone',vals,e,'tel') }}{{ field('date_of_birth','Date of birth',vals,e,'date') }}
+      {{ select('gender','Gender',genders,vals,e) }}{{ select('department','Department',departments,vals,e) }}{{ select('course','Course',courses,vals,e) }}{{ select('year_of_study','Year of study',[1,2,3,4,5],vals,e,'col-md-12') }}
+      <div class="col-12"><label class="form-label">Address</label><textarea name="address" rows="3" class="form-control {{ 'is-invalid' if e.get('address') }}" required minlength="10">{{ vals.get('address','') }}</textarea><div class="invalid-feedback">{{ e.get('address','Enter the full address.') }}</div></div>
+      <div class="col-md-6 position-relative"><label class="form-label">New password <span class="text-muted fw-normal">(optional)</span></label><input class="form-control {{ 'is-invalid' if e.get('password') }}" type="password" name="password" minlength="8"><button type="button" class="pw-toggle"><i class="bi bi-eye"></i></button><div class="invalid-feedback">{{ e.get('password') }}</div></div>
+      <div class="col-md-6"><label class="form-label">Confirm new password</label><input class="form-control {{ 'is-invalid' if e.get('confirm_password') }}" type="password" name="confirm_password"><div class="invalid-feedback">{{ e.get('confirm_password') }}</div></div>
+      <div class="col-12"><button class="btn btn-grad" type="submit"><i class="bi bi-check2-circle me-1"></i>Save changes</button></div>
+    </div></form></div>
+</div>
+{% endblock %}

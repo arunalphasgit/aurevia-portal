@@ -1,0 +1,27 @@
+{% macro art(id) -%}{{ {'1523050854058-8df90110c9f1':'hero','1571260899304-425eee4c7efc':'about','1517486808906-6ca8b3f04846':'register','1531482615713-2afd69097998':'status'}.get(id,'hero') }}{%- endmacro %}
+{% macro img(id, w=1200, cls='', alt='AUREVIA campus') -%}
+<img src="{{ url_for('static', filename='images/' ~ art(id)|trim ~ '.svg') }}" class="{{ cls }} art3d" alt="{{ alt }}">
+{%- endmacro %}
+{% macro url(id, w=1600) -%}{{ url_for('static', filename='images/' ~ art(id)|trim ~ '.svg') }}{%- endmacro %}
+{% macro field(name, label, v, e, type='text', col='col-md-6', required=true, attrs='') %}
+<div class="{{ col }}">
+  <label class="form-label" for="{{ name }}">{{ label }}</label>
+  <input class="form-control {{ 'is-invalid' if e.get(name) }}" id="{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ v.get(name, '') if v and type != 'password' else '' }}" {{ 'required' if required }} {{ attrs|safe }}>
+  <div class="invalid-feedback">{{ e.get(name, 'Please fill this field correctly.') }}</div>
+</div>
+{% endmacro %}
+{% macro select(name, label, options, v, e, col='col-md-6') %}
+<div class="{{ col }}">
+  <label class="form-label" for="{{ name }}">{{ label }}</label>
+  <select class="form-select {{ 'is-invalid' if e.get(name) }}" id="{{ name }}" name="{{ name }}" required>
+    <option value="">Select...</option>
+    {% for o in options %}<option value="{{ o }}" {{ 'selected' if v and v.get(name)|string == o|string }}>{{ o }}</option>{% endfor %}
+  </select>
+  <div class="invalid-feedback">{{ e.get(name, 'Please select an option.') }}</div>
+</div>
+{% endmacro %}
+{% macro badge(status) %}<span class="badge-s s-{{ status.split()[0] }}">{{ status }}</span>{% endmacro %}
+{% macro avatar(st, cls='') %}
+{% if st.profile_photo %}<img class="avatar {{ cls }}" src="{{ url_for('static', filename='uploads/' ~ st.profile_photo) }}" alt="{{ st.full_name }}">
+{% else %}<span class="avatar {{ cls }}">{{ st.full_name[0] }}</span>{% endif %}
+{% endmacro %}

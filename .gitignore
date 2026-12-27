@@ -1,0 +1,13 @@
+env1/
+__pycache__/
+*.pyc
+instance/*.db
+instance/secret.key
+app/static/uploads/*
+!app/static/uploads/.gitkeep
+
+.env
+.env 
+.env
+instance/
+__pycache__/

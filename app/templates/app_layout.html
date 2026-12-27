@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block layout %}
+{% set ep = request.endpoint or '' %}
+<div class="app">
+  <aside class="sidebar">
+    <div class="me">
+      {% if current_user.student %}{{ m.avatar(current_user.student) }}<div class="fw-bold text-white mt-2">{{ current_user.student.full_name }}</div><div class="small">{{ current_user.student.register_number }}</div>
+      {% else %}{% if current_user.photo %}<img class="avatar" src="{{ url_for('static', filename='uploads/' ~ current_user.photo) }}" alt="Admin">{% else %}<span class="avatar"><i class="bi bi-shield-check"></i></span>{% endif %}<div class="fw-bold text-white mt-2">Administrator</div><div class="small">{{ current_user.email }}</div>{% endif %}
+    </div>
+    {% if current_user.role == 'admin' %}
+      <a class="item {{ 'active' if ep == 'admin.dashboard' }}" href="{{ url_for('admin.dashboard') }}"><i class="bi bi-grid-1x2"></i>Dashboard</a>
+      <a class="item {{ 'active' if ep in ('admin.students','admin.student') }}" href="{{ url_for('admin.students') }}"><i class="bi bi-people"></i>Students</a>
+      <a class="item {{ 'active' if ep == 'admin.departments_page' }}" href="{{ url_for('admin.departments_page') }}"><i class="bi bi-building"></i>Departments</a>
+      
+      <a class="item {{ 'active' if ep == 'reports.index' }}" href="{{ url_for('reports.index') }}"><i class="bi bi-bar-chart-line"></i>Reports</a>
+    {% else %}
+      <a class="item {{ 'active' if ep == 'students.dashboard' }}" href="{{ url_for('students.dashboard') }}"><i class="bi bi-grid-1x2"></i>Dashboard</a>
+      <a class="item {{ 'active' if ep == 'students.profile' }}" href="{{ url_for('students.profile') }}"><i class="bi bi-person-vcard"></i>My profile</a>
+      <a class="item {{ 'active' if ep == 'students.status' }}" href="{{ url_for('students.status') }}"><i class="bi bi-patch-check"></i>Application status</a>
+      
+    {% endif %}
+    {% for k, v in modules.items() %}<a class="item {{ 'active' if request.path == '/campus/' ~ k }}" href="{{ url_for('hub.module', kind=k) }}"><i class="bi bi-{{ v[1] }}"></i>{{ v[0] }}</a>{% endfor %}
+    {% if current_user.role == 'admin' %}<a class="item" href="{{ url_for('hub.module', kind='inbox') }}"><i class="bi bi-inbox"></i>Contact inbox</a>{% endif %}
+    <a class="item" href="{{ url_for('hub.account') }}"><i class="bi bi-camera"></i>Profile picture</a>
+    <hr class="border-secondary">
+    <a class="item" href="{{ url_for('main.home') }}"><i class="bi bi-house"></i>Website home</a>
+    <a class="item" href="{{ url_for('auth.logout') }}"><i class="bi bi-box-arrow-left"></i>Sign out</a>
+  </aside>
+  <main class="main">{% block app %}{% endblock %}</main>
+</div>
+{% endblock %}

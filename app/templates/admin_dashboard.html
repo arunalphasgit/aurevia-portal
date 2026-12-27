@@ -1,0 +1,25 @@
+{% extends 'app_layout.html' %}{% block title %}Admin dashboard{% endblock %}
+{% block app %}
+<div class="banner mb-4" style="--img:url('{{ m.url('1498243691581-b145c3f54a5a', 1400) }}')" data-aos="fade-down"><h2>Admin dashboard</h2><p class="mb-3 opacity-75">Review applications and keep an eye on admissions.</p>
+  <a href="{{ url_for('admin.students') }}" class="btn btn-light text-primary">Manage students</a> <a href="{{ url_for('reports.index') }}" class="btn btn-outline-light-av">View reports</a></div>
+<div class="row g-3 mb-4">
+  {% for t,val,ic,g in [('Total students',s.total,'people','g1'),('Pending',s.pending,'hourglass-split','g4'),('Under review',s.review,'search','g2'),('Approved',s.approved,'patch-check','g3'),('Rejected',s.rejected,'x-octagon','g5')] %}
+  <div class="col-sm-6 col-xl" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 70 }}"><div class="av-card stat hover-lift"><div class="ico bg-{{ g }}"><i class="bi bi-{{ ic }}"></i></div><div><h3 class="counter" data-target="{{ val }}">0</h3><small class="text-muted">{{ t }}</small></div></div></div>{% endfor %}
+</div>
+<div class="row g-4">
+  <div class="col-lg-8" data-aos="fade-up"><div class="av-card p-4"><h5>Monthly registrations</h5><div class="chart-box"><canvas id="monthly"></canvas></div></div></div>
+  <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100"><div class="av-card p-4"><h5>By department</h5><div class="chart-box"><canvas id="dept"></canvas></div></div></div>
+  <div class="col-lg-7" data-aos="fade-up"><div class="av-card p-4"><div class="d-flex justify-content-between"><h5>Needs attention</h5><a href="{{ url_for('admin.students', status='Pending') }}" class="small">View all</a></div>
+    {% for r in pending %}<div class="d-flex align-items-center gap-3 py-2 flex-wrap">{{ m.avatar(r.student if false else r,'sm') }}<div class="flex-grow-1"><a href="{{ url_for('admin.student', sid=r.id) }}"><b>{{ r.full_name }}</b></a><div class="small text-muted">{{ r.register_number }} &middot; {{ r.department }}</div></div>{{ m.badge(r.application.status) }}
+      <form method="post" action="{{ url_for('admin.set_status', sid=r.id) }}" class="d-flex gap-1"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="back" value="{{ url_for('admin.dashboard') }}">
+        <button name="status" value="Approved" class="btn btn-sm btn-success" title="Approve"><i class="bi bi-check-lg"></i></button><button name="status" value="Rejected" class="btn btn-sm btn-danger" title="Reject"><i class="bi bi-x-lg"></i></button></form></div>
+    {% else %}<p class="text-muted mt-3">All caught up. No applications are waiting.</p>{% endfor %}</div></div>
+  <div class="col-lg-5" data-aos="fade-up" data-aos-delay="100"><div class="av-card p-4 h-100"><h5>Recent activity</h5>
+    <div class="timeline mt-3">{% for l in logs %}<div class="position-relative mb-3"><span class="dot"></span><div>{{ l.action }}</div><small class="text-muted">{{ l.created_at.strftime('%d %b, %H:%M') }}</small></div>{% else %}<p class="text-muted">No activity yet.</p>{% endfor %}</div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+const C={{ charts|tojson }};
+avChart('monthly',{type:'line',data:{labels:C.month_labels,datasets:[{label:'Registrations',data:C.month_values,borderColor:'#7C3AED',backgroundColor:'rgba(124,58,237,.15)',fill:true,tension:.4,pointRadius:4}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+avChart('dept',{type:'doughnut',data:{labels:C.dept_labels,datasets:[{data:C.dept_values,backgroundColor:AV_COLORS,borderWidth:0}]},options:{cutout:'62%',plugins:{legend:{display:false}}}});
+</script>{% endblock %}
