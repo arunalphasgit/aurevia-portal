@@ -1,18 +1,13 @@
-import hmac, secrets
-from flask import current_app
-import os
-import random
-import smtplib
-from email.message import EmailMessage
-from datetime import datetime
-import requests
-from twilio.rest import Client
-from flask import Blueprint, render_template, request, redirect, url_for, flash, session, jsonify
+import hmac
+import secrets
+from flask import Blueprint, current_app, render_template, request, redirect, url_for, flash, session
 from werkzeug.security import check_password_hash, generate_password_hash
 from ..extensions import db
 from ..models import User, Student, Application
-from ..utils import (validate_student, apply_student, save_photo, departments, COURSES, GENDERS, log, current_user,
-                     safe_next, strong_password)
+from ..utils import (
+    validate_student, apply_student, save_photo, departments, COURSES,
+    GENDERS, log, current_user, safe_next, strong_password
+)
 
 bp = Blueprint("auth", __name__)
 
@@ -75,8 +70,12 @@ def register():
             e["recaptcha"] = "Robot check failed. Tick the box and solve the sum again."
 
         if not e:
-            user = User(username=c["register_number"].lower(), email=c["email"], role="student",
-                        password_hash=generate_password_hash(c["password"]))
+            user = User(
+                username=c["register_number"].lower(),
+                email=c["email"],
+                role="student",
+                password_hash=generate_password_hash(c["password"])
+            )
             s = Student(user=user, profile_photo=photo)
             apply_student(s, c)
             s.application = Application(status="Pending")
@@ -88,8 +87,10 @@ def register():
             flash("Registration successful! Your application is now Pending review.", "success")
             return redirect(url_for("students.dashboard"))
         flash("Please fix the highlighted fields.", "danger")
-    return render_template("register.html", v=v, e=e, departments=departments(), courses=COURSES, genders=GENDERS,
-                           question=new_robot_question())
+    return render_template(
+        "register.html", v=v, e=e, departments=departments(),
+        courses=COURSES, genders=GENDERS, question=new_robot_question()
+    )
 
 
 @bp.route("/logout", methods=["POST", "GET"])
